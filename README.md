@@ -47,11 +47,9 @@ python -m marag.demo "How does MAIN-RAG compute the adaptive judge bar?" --basel
 
 # full evaluation on the 40-question test set (resumable; all LLM responses cached in data/llm_cache.sqlite)
 python -m marag.evaluate --set data/testset.json --out results
-# summary, figures, report and slides (all numbers are read from results/)
+# summary table and result figures (all numbers are read from results/)
 python -m marag.summarize
 python figures/make_charts.py
-python report/narrative.py && python report/build_report.py
-cd slides && npm install && node build_deck.js
 ```
 
 ## Evaluation
@@ -84,7 +82,8 @@ marag/            ingest.py  retriever.py  llm.py  agents.py  evaluate.py  demo.
 data/             testset.json  devset.json  chunks.jsonl (generated)
 figures/          architecture + result charts (scripts included)
 results/          measured outputs
-report/ slides/   IEEE report and presentation generators
+report/           IEEE conference report (PDF)
+slides/           presentation (PPTX)
 ```
 
 ## Corpus

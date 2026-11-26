@@ -11,3 +11,8 @@ results_run*.log
 *.log
 report/~$*
 slides/~$*
+# report/ keeps only the PDF, slides/ keeps only the PPTX
+report/*
+!report/AI506_MultiAgent_RAG_IEEE_Report.pdf
+slides/*
+!slides/AI506_MultiAgent_RAG_Presentation.pptx
