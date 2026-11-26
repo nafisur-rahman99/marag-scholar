@@ -1,0 +1,89 @@
+
+====================================================================================================
+MULTI-AGENT RAG  |  Q: How do REALM and RAG differ in handling the document encoder and index during training?
+====================================================================================================
+
+--- Agent messages ---
+[  0.00s]   Planner -> Retriever plan             {"qtype": "comparison", "queries": ["How do REALM and RAG differ in handling the document encoder and index during training?", "REALM retrieval augmented language model document encoder training", "RAG retrieval-augmented generation document encoder and index training"], "feedback": null}
+[  0.14s] Retriever -> Predictor candidates       {"ids": ["REALM#11", "RAG#8", "REALM#29", "REALM#28", "REALM#25", "REALM#19", "RAG#7", "REALM#15"]}
+[  0.14s] Predictor -> Judge     doc_q_a_triplets {"answers": {"REALM#11": "no answer", "RAG#8": "RAG keeps the document encoder and index fixed during training.", "REALM#29": "no answer", "REALM#28": "no answer", "REALM#25": "no answer", "REALM#19": "no answer", "RAG#7": "no answer", "REALM#15": "no answer"}}
+[  0.14s]     Judge -> Answerer  filtered         {"scores": {"REALM#11": 2.0, "RAG#8": 10.0, "REALM#29": 3.0, "REALM#28": 2.0, "REALM#25": 2.0, "REALM#19": 2.0, "RAG#7": 5.0, "REALM#15": 8.0}, "tau": 4.25, "kept": ["RAG#8", "REALM#15", "RAG#7"]}
+[  0.14s]  Answerer -> Verifier  draft_answer     {"answer": "INSUFFICIENT_EVIDENCE: The provided passages do not describe how REALM handles the document encoder and index during training, though they mention REALM periodically updates the document index during pre-training [RAG#8, p.3].", "context": ["RAG#8", "REALM#15", "RAG#7"]}
+[  0.14s]  Verifier -> Planner   verification     {"verdict": "insufficient", "missing": "The provided passages do not describe how REALM handles the document encoder and index during training, though they mention REALM periodically updates the document index during pre-training [RAG#8, p.3].", "unsupported": []}
+[  0.14s]   Planner -> Retriever plan             {"qtype": "comparison", "queries": ["REALM retrieval memory document encoder training update", "Retrieval-Augmented Generation RAG document encoder training parameter updates"], "feedback": "The provided passages do not describe how REALM handles the document encoder and index during training, though they mention REALM periodically updates the document index during pre-training [RAG#8, p.3]."}
+[  0.23s] Retriever -> Predictor candidates       {"ids": ["REALM#31", "RAG-Survey#15", "REALM#16", "RAG-Survey#5", "REALM#17", "RAG-Survey#52", "RAG-Survey#37", "RAG-Survey#0"]}
+[  0.23s] Predictor -> Judge     doc_q_a_triplets {"answers": {"RAG#8": "REALM periodically updates the document encoder and index during training, whereas RAG keeps them fixed.", "REALM#15": "no answer", "RAG#7": "no answer", "REALM#31": "no answer", "RAG-Survey#15": "no answer", "REALM#16": "no answer", "RAG-Survey#5": "no answer", "REALM#17": "no answer", "RAG-Survey#52": "no answer", "RAG-Survey#37": "no answer", "RAG-Survey#0": "no answer"}}
+[  0.23s]     Judge -> Answerer  filtered         {"scores": {"RAG#8": 10.0, "REALM#15": 5.0, "RAG#7": 0.0, "REALM#31": 0.0, "RAG-Survey#15": 0.0, "REALM#16": 0.0, "RAG-Survey#5": 0.0, "REALM#17": 0.0, "RAG-Survey#52": 0.0, "RAG-Survey#37": 0.0, "RAG-Survey#0": 0.0}, "tau": 1.36, "kept": ["RAG#8", "REALM#15"]}
+[  0.23s]  Answerer -> Verifier  draft_answer     {"answer": "INSUFFICIENT_EVIDENCE: The passages do not describe how REALM handles its document encoder and index during training, only mentioning how REALM handles its MIPS index and fine-tuning [REALM#15, pp.4-5].", "context": ["RAG#8", "REALM#15"]}
+[  0.23s]  Verifier -> Planner   verification     {"verdict": "insufficient", "missing": "The passages do not describe how REALM handles its document encoder and index during training, only mentioning how REALM handles its MIPS index and fine-tuning [REALM#15, pp.4-5].", "unsupported": []}
+
+--- Evidence passages given to the answer generator ---
+[RAG#8, pp.3-4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., NeurIPS 2020)
+    to TriviaQA [24] questions and Natural Questions [29]. We refer to the document index as the
+    non-parametric memory. 2.3 Generator: BART The generator componentpθ(yi|x,z,y 1:i−1) could be
+    modelled using any encoder-decoder. We use BART-large [32], a pre-trained seq2seq transformer
+    [58] with 400M parameters. To combine the input x with the retrieved contentz when generating
+    from BART, we simply concatenate them. BART was pre-trained using a denoising objective and a
+    variety ...
+[REALM#15, pp.4-5] REALM: Retrieval-Augmented Language Model Pre-Training (Guu et al., ICML 2020)
+    demonstrate that this procedure results in stable optimization, provided th at refreshes happen
+    at a sufficiently frequent rate. Implementing asynchronous MIPS refreshes We asynchronously
+    refresh the MIPS index by running two jobs in parallel: a primary trainer job, which performs
+    gradient updates on the parameters, and a secondary index builder job, which embeds and indexes
+    the documents. As shown REALM: Retrieval-Augmented Language Model Pre-Training Figure 3. REALM
+    pre-training with asynchronous ...
+
+--- Final answer ---
+INSUFFICIENT_EVIDENCE: The passages do not describe how REALM handles its document encoder and index
+during training, only mentioning how REALM handles its MIPS index and fine-tuning [REALM#15,
+pp.4-5].
+
+[latency 14.03s | LLM calls 8 | tokens 17544 | verifier verdict: insufficient]
+[per agent] Planner: 2 call(s)/461 tok, Predictor: 2 call(s)/7478 tok, Judge: 2 call(s)/7344 tok, Answerer: 2 call(s)/2261 tok
+
+====================================================================================================
+BASELINE (single-agent) RAG  |  Q: How do REALM and RAG differ in handling the document encoder and index during training?
+====================================================================================================
+
+--- Evidence passages given to the answer generator ---
+[REALM#11, pp.3-4] REALM: Retrieval-Augmented Language Model Pre-Training (Guu et al., ICML 2020)
+    document’s title and zbody is its body. We let θ denote all parameters associated with the
+    retriever, which include the Transformer and projection matrices. Knowledge-Augmented Encoder
+    Given an input x and a retrieved document z, the knowledge-augmented encoder defines p(y | z,
+    x). We join x and z into a single sequence that we feed into a Transformer (distinct from the
+    one used in the retriever). This allows us to ...
+[REALM#29, p.8] REALM: Retrieval-Augmented Language Model Pre-Training (Guu et al., ICML 2020)
+    the system to our main baseline, ORQA. We find that both the encoder and retriever benefit from
+    REALM training separately, but the best result requires both components acting in unison.
+    Masking scheme We compare our salient span masking scheme (Section 3.4) with (1) random token
+    masking introduced in BERT ( Devlin et al., 2018) and (2) random span masking proposed by
+    SpanBERT ( Joshi et al. , 2019). While such ...
+[REALM#15, pp.4-5] REALM: Retrieval-Augmented Language Model Pre-Training (Guu et al., ICML 2020)
+    demonstrate that this procedure results in stable optimization, provided th at refreshes happen
+    at a sufficiently frequent rate. Implementing asynchronous MIPS refreshes We asynchronously
+    refresh the MIPS index by running two jobs in parallel: a primary trainer job, which performs
+    gradient updates on the parameters, and a secondary index builder job, which embeds and indexes
+    the documents. As shown REALM: Retrieval-Augmented Language Model Pre-Training Figure 3. REALM
+    pre-training with asynchronous ...
+[RAG#8, pp.3-4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., NeurIPS 2020)
+    to TriviaQA [24] questions and Natural Questions [29]. We refer to the document index as the
+    non-parametric memory. 2.3 Generator: BART The generator componentpθ(yi|x,z,y 1:i−1) could be
+    modelled using any encoder-decoder. We use BART-large [32], a pre-trained seq2seq transformer
+    [58] with 400M parameters. To combine the input x with the retrieved contentz when generating
+    from BART, we simply concatenate them. BART was pre-trained using a denoising objective and a
+    variety ...
+[REALM#22, p.6] REALM: Retrieval-Augmented Language Model Pre-Training (Guu et al., ICML 2020)
+    s such as DrQA ( Chen et al., 2017), HardEM ( Min et al. , 2019a), GraphRetriever ( Min et al. ,
+    2019b), and PathRetriever (Asai et al., 2019) in Table 1 are in this category. Some recent
+    approaches have proposed to implement learnable retrieval using a MIPS index. ORQA (Lee et al. ,
+    2019) formulates Open-QA using a similar latent variable model as REALM, and also trains by
+    maximizing ...
+
+--- Final answer ---
+During REALM pre-training, the MIPS index and document encoder parameters are updated periodically
+by running a parallel process that rebuilds the index approximately every 500 training steps
+[REALM#29, p.8, REALM#15, pp.4-5]. In contrast, RAG keeps the document encoder and index fixed
+during training to avoid the high cost of periodically updating the document index [RAG#8, pp.3-4].
+
+[latency 4.96s | LLM calls 1 | tokens 2038]
+[per agent] Baseline: 1 call(s)/2038 tok

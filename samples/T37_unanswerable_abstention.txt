@@ -1,0 +1,73 @@
+
+====================================================================================================
+MULTI-AGENT RAG  |  Q: Which vector database does the RAGAs paper recommend for production deployments?
+====================================================================================================
+
+--- Agent messages ---
+[  0.00s]   Planner -> Retriever plan             {"qtype": "factual", "queries": ["Which vector database does the RAGAs paper recommend for production deployments?", "RAGAs paper recommended vector database production deployment"], "feedback": null}
+[  0.08s] Retriever -> Predictor candidates       {"ids": ["RAG-Survey#7", "RAGAs#0", "RAG-Survey#12", "RAGAs#3", "RAG#31", "RAG-Survey#54", "RAG-Survey#56", "RAG-Survey#6"]}
+[  0.08s] Predictor -> Judge     doc_q_a_triplets {"answers": {"RAG-Survey#7": "no answer", "RAGAs#0": "no answer", "RAG-Survey#12": "no answer", "RAGAs#3": "no answer", "RAG#31": "no answer", "RAG-Survey#54": "no answer", "RAG-Survey#56": "no answer", "RAG-Survey#6": "no answer"}}
+[  0.08s]     Judge -> Answerer  filtered         {"scores": {"RAG-Survey#7": 0.0, "RAGAs#0": 0.0, "RAG-Survey#12": 0.0, "RAGAs#3": 0.0, "RAG#31": 0.0, "RAG-Survey#54": 0.0, "RAG-Survey#56": 0.0, "RAG-Survey#6": 0.0}, "tau": 0.0, "kept": []}
+[  0.08s]  Answerer -> Verifier  draft_answer     {"answer": "INSUFFICIENT_EVIDENCE: no passage passed the relevance filter.", "context": []}
+[  0.08s]  Verifier -> Planner   verification     {"verdict": "insufficient", "missing": "no passage passed the relevance filter.", "unsupported": []}
+[  0.08s]   Planner -> Retriever plan             {"qtype": "factual", "queries": ["RAGAs paper evaluation framework recommended vector database production deployment"], "feedback": "no passage passed the relevance filter."}
+[  0.13s] Retriever -> Predictor candidates       {"ids": ["RAGAs#17", "RAG-Survey#48"]}
+[  0.13s] Predictor -> Judge     doc_q_a_triplets {"answers": {"RAGAs#17": "no answer", "RAG-Survey#48": "no answer"}}
+[  0.13s]     Judge -> Answerer  filtered         {"scores": {"RAGAs#17": 0.0, "RAG-Survey#48": 0.0}, "tau": 0.0, "kept": []}
+[  0.13s]  Answerer -> Verifier  draft_answer     {"answer": "INSUFFICIENT_EVIDENCE: no passage passed the relevance filter.", "context": []}
+[  0.13s]  Verifier -> Planner   verification     {"verdict": "insufficient", "missing": "no passage passed the relevance filter.", "unsupported": []}
+
+--- Evidence passages given to the answer generator ---
+
+--- Final answer ---
+INSUFFICIENT_EVIDENCE: no passage passed the relevance filter.
+
+[latency 12.39s | LLM calls 6 | tokens 7299 | verifier verdict: insufficient]
+[per agent] Planner: 2 call(s)/389 tok, Predictor: 2 call(s)/3478 tok, Judge: 2 call(s)/3432 tok
+
+====================================================================================================
+BASELINE (single-agent) RAG  |  Q: Which vector database does the RAGAs paper recommend for production deployments?
+====================================================================================================
+
+--- Evidence passages given to the answer generator ---
+[RAG-Survey#7, p.3] Retrieval-Augmented Generation for Large Language Models: A Survey (Gao et al., 2023)
+    also characterized as a “Retrieve-Read” framework [7]. Indexing starts with the cleaning and
+    extraction of raw data in diverse formats like PDF, HTML, Word, and Markdown, which is then
+    converted into a uniform plain text format. To accommodate the context limitations of language
+    models, text is segmented into smaller, digestible chunks. Chunks are then encoded into vector
+    representations using an embedding model and stored in vector database. This step is ...
+[RAGAs#0, p.1] RAGAs: Automated Evaluation of Retrieval Augmented Generation (Es et al., EACL 2024)
+    Ragas: Automated Evaluation of Retrieval Augmented Generation Shahul Es†, Jithin James †, Luis
+    Espinosa-Anke ∗♢, Steven Schockaert ∗ †Exploding Gradients ∗CardiffNLP, Cardiff University,
+    United Kingdom ♢AMPLYFI, United Kingdom shahules786@gmail.com,jamesjithin97@gmail.com {espinosa-
+    ankel,schockaerts1}@cardiff.ac.uk Abstract We introduce Ragas (Retrieval Augmented Generation
+    Assessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG)
+    pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and
+    provide LLMs with knowledge from a reference ...
+[RAGAs#3, pp.1-2] RAGAs: Automated Evaluation of Retrieval Augmented Generation (Es et al., EACL 2024)
+    strategy relies on the LM probabilities, which are not accessible for some closed models (e.g.
+    ChatGPT and GPT-4). Question answering is another common evaluation task, but usually only
+    datasets with short extractive answers are considered, which may not be representative of how
+    the system will be used. To address these issues, in this paper we present Ragas1, a framework
+    for the automated assessment 1Ragas is available at https://github.com/
+    explodinggradients/ragas. of ...
+[RAG#31, p.10] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., NeurIPS 2020)
+    in the news or on social media; to impersonate others; or to automate the production of
+    spam/phishing content [54]. Advanced language models may also lead to the automation of various
+    jobs in the coming decades [16]. In order to mitigate these risks, AI systems could be employed
+    to fight against misleading content and automated spam/phishing. Acknowledgments The authors
+    would like to thank the reviewers for their thoughtful and constructive feedback ...
+[RAG-Survey#12, pp.4-5] Retrieval-Augmented Generation for Large Language Models: A Survey (Gao et al., 2023)
+    searches across various data sources like search engines, databases, and knowledge graphs, using
+    LLM-generated code and query languages [15]. RAGFusion addresses traditional search limitations
+    by employing a multi-query strategy that expands user queries into diverse perspectives,
+    utilizing parallel vector searches and intelligent re-ranking to uncover both explicit and
+    transformative knowledge [16]. The Memory module leverages the LLM’s memory to guide retrieval,
+    creating an unbounded memory pool that 5 aligns the ...
+
+--- Final answer ---
+INSUFFICIENT_EVIDENCE: The provided passages do not contain information about which vector database
+the RAGAs paper recommends for production deployments.
+
+[latency 1.11s | LLM calls 1 | tokens 1678]
+[per agent] Baseline: 1 call(s)/1678 tok

@@ -1,0 +1,115 @@
+
+====================================================================================================
+MULTI-AGENT RAG  |  Q: How does FLARE differ from the original RAG model in when retrieval happens?
+====================================================================================================
+
+--- Agent messages ---
+[  0.00s]   Planner -> Retriever plan             {"qtype": "comparison", "queries": ["How does FLARE differ from the original RAG model in when retrieval happens?", "Forward-Looking Active Retrieval Augmented Generation FLARE retrieval timing", "original RAG model retrieval mechanism"], "feedback": null}
+[  0.13s] Retriever -> Predictor candidates       {"ids": ["RAG-Survey#16", "FLARE#27", "FLARE#9", "CRAG#29", "FLARE#4", "RAG-Survey#13", "MAIN-RAG#15", "FLARE#29"]}
+[  0.13s] Predictor -> Judge     doc_q_a_triplets {"answers": {"RAG-Survey#16": "no answer", "FLARE#27": "no answer", "FLARE#9": "It iteratively generates sentences and retrieves when uncertain tokens are present.", "CRAG#29": "no answer", "FLARE#4": "no answer", "RAG-Survey#13": "no answer", "MAIN-RAG#15": "no answer", "FLARE#29": "It iteratively uses upcoming sentences to retrieve if they contain low-confidence tokens."}}
+[  0.13s]     Judge -> Answerer  filtered         {"scores": {"RAG-Survey#16": 0.0, "FLARE#27": 5.0, "FLARE#9": 10.0, "CRAG#29": 0.0, "FLARE#4": 5.0, "RAG-Survey#13": 0.0, "MAIN-RAG#15": 0.0, "FLARE#29": 8.0}, "tau": 3.5, "kept": ["FLARE#9", "FLARE#29", "FLARE#27", "FLARE#4"]}
+[  0.13s]  Answerer -> Verifier  draft_answer     {"answer": "INSUFFICIENT_EVIDENCE: The provided passages do not describe the original RAG model's retrieval timing to compare it with FLARE.", "context": ["FLARE#9", "FLARE#29", "FLARE#27", "FLARE#4"]}
+[  0.13s]  Verifier -> Planner   verification     {"verdict": "insufficient", "missing": "The provided passages do not describe the original RAG model's retrieval timing to compare it with FLARE.", "unsupported": []}
+[  0.13s]   Planner -> Retriever plan             {"qtype": "comparison", "queries": ["Forward-Looking Active Retrieval FLARE retrieval timing", "Retrieval-Augmented Generation RAG original model retrieval mechanism generation process"], "feedback": "The provided passages do not describe the original RAG model's retrieval timing to compare it with FLARE."}
+[  0.22s] Retriever -> Predictor candidates       {"ids": ["RAG-Survey#9", "FLARE#22", "RAG-Survey#40", "FLARE#21", "RAG-Survey#41", "FLARE#10", "RAG-Survey#37", "FLARE#0"]}
+[  0.22s] Predictor -> Judge     doc_q_a_triplets {"answers": {"FLARE#9": "no answer", "FLARE#29": "FLARE iteratively uses the upcoming sentence to retrieve information if it contains low-confidence tokens.", "FLARE#27": "no answer", "FLARE#4": "no answer", "RAG-Survey#9": "no answer", "FLARE#22": "no answer", "RAG-Survey#40": "FLARE actively determines optimal moments and content for retrieval during generation.", "FLARE#21": "no answer", "RAG-Survey#41": "Flare automates timing retrieval by monitoring generation process token probability falling below a threshold.", "FLARE#10": "no answer", "RAG-Survey#37": "no answer", "FLARE#0": "FLARE it ...
+[  0.22s]     Judge -> Answerer  filtered         {"scores": {"FLARE#9": 10.0, "FLARE#29": 10.0, "FLARE#27": 2.0, "FLARE#4": 5.0, "RAG-Survey#9": 0.0, "FLARE#22": 2.0, "RAG-Survey#40": 8.0, "FLARE#21": 0.0, "RAG-Survey#41": 8.0, "FLARE#10": 3.0, "RAG-Survey#37": 2.0, "FLARE#0": 10.0}, "tau": 5.0, "kept": ["FLARE#9", "FLARE#29", "FLARE#0", "RAG-Survey#40", "RAG-Survey#41"]}
+[  0.22s]  Answerer -> Verifier  draft_answer     {"answer": "While original retrieve-and-generate setups only retrieve information once based on the input, FLARE is an active retrieval method that actively and iteratively decides when and what to retrieve across the course of the generation [FLARE#0, p.1, RAG-Survey#40, p.11]. FLARE automates the timing of retrieval by monitoring the confidence of the generation process using the probability of generated terms [RAG-Survey#41, pp.11-12]. Specifically, if uncertain or low-confidence tokens are present in the anticipated upcoming sentence, the model retrieves relevant documents to regenerate th ...
+[  0.22s]  Verifier -> Planner   verification     {"verdict": "supported", "unsupported": [], "missing": ""}
+
+--- Evidence passages given to the answer generator ---
+[FLARE#9, p.3] Active Retrieval Augmented Generation (Jiang et al., EMNLP 2023)
+    y<t]), where yt represents the generated tokens at the current step t, and the input to LMs is
+    the concatenation of the retrieved documents Dqt, the user input x, and the previous generation
+    y<t. We discard previously retrieved documents ∪t′<tDqt′ and only use the retrieved documents
+    from the current step to condition the next generation to prevent reaching the input length
+    limit of LMs. 3 FLARE: Forward-Looking Active REtrieval Augmented ...
+[FLARE#29, p.9] Active Retrieval Augmented Generation (Jiang et al., EMNLP 2023)
+    to enhance factuality using reinforcement learning or supervised training where multiple queries
+    can be triggered before generation. FLARE is built on text-based retrievers but can be combined
+    with a browser to potentially improve retrieval quality. 8 Conclusion To aid long-form
+    generation with retrieval augmentation, we propose an active retrieval augmented generation
+    framework that decides when and what to retrieve during generation. We implement this framework
+    with forward-looking active retrieval that ...
+[FLARE#0, p.1] Active Retrieval Augmented Generation (Jiang et al., EMNLP 2023)
+    Active Retrieval Augmented Generation Zhengbao Jiang1∗ Frank F. Xu1∗ Luyu Gao1∗ Zhiqing Sun1∗
+    Qian Liu2 Jane Dwivedi-Yu3 Yiming Yang1 Jamie Callan1 Graham Neubig1 1Language Technologies
+    Institute, Carnegie Mellon University 2Sea AI Lab 3FAIR, Meta
+    {zhengbaj,fangzhex,luyug,zhiqings,gneubig}@cs.cmu.edu Abstract Despite the remarkable ability of
+    large language models (LMs) to comprehend and generate language, they have a tendency to
+    hallucinate and create factually inaccurate output. Augmenting LMs by retrieving information
+    from external knowledge resources ...
+[RAG-Survey#40, p.11] Retrieval-Augmented Generation for Large Language Models: A Survey (Gao et al., 2023)
+    Recursive retrieval involves a structured index to process and retrieve data in a hierarchical
+    manner, which may include summarizing sections of a document or lengthy PDF before performing a
+    retrieval based on this summary. Subsequently, a secondary retrieval within the document refines
+    the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is
+    designed to delve deeper into graph-structured data sources, extracting interconnected
+    information [106]. C. Adaptive ...
+[RAG-Survey#41, pp.11-12] Retrieval-Augmented Generation for Large Language Models: A Survey (Gao et al., 2023)
+    tools. WebGPT [110] integrates a reinforcement learning framework to train the GPT-3 model in
+    autonomously using a search engine during text generation. It navigates this process using
+    special tokens that facilitate actions such as search engine queries, browsing results, and
+    citing references, thereby expanding GPT-3’s capabilities through the use of external search
+    engines. Flare automates timing retrieval by monitoring the confidence of the generation
+    process, as indicated by the 12 ...
+
+--- Final answer ---
+While original retrieve-and-generate setups only retrieve information once based on the input, FLARE
+is an active retrieval method that actively and iteratively decides when and what to retrieve across
+the course of the generation [FLARE#0, p.1, RAG-Survey#40, p.11]. FLARE automates the timing of
+retrieval by monitoring the confidence of the generation process using the probability of generated
+terms [RAG-Survey#41, pp.11-12]. Specifically, if uncertain or low-confidence tokens are present in
+the anticipated upcoming sentence, the model retrieves relevant documents to regenerate the sentence
+[FLARE#0, p.1, FLARE#29, p.9].
+
+[latency 18.48s | LLM calls 9 | tokens 21691 | verifier verdict: supported]
+[per agent] Planner: 2 call(s)/436 tok, Predictor: 2 call(s)/7864 tok, Judge: 2 call(s)/7768 tok, Answerer: 2 call(s)/3614 tok, Verifier: 1 call(s)/2009 tok
+
+====================================================================================================
+BASELINE (single-agent) RAG  |  Q: How does FLARE differ from the original RAG model in when retrieval happens?
+====================================================================================================
+
+--- Evidence passages given to the answer generator ---
+[FLARE#27, pp.8-9] Active Retrieval Augmented Generation (Jiang et al., EMNLP 2023)
+    5, on 2WikiMultihopQA, the performance plateaus when the retrieval percentage exceeds 60%,
+    indicating that retrieval when LMs are confident is not necessary. On StrategyQA, the
+    performance drops when the retrieval percentage exceeds 50%, indicating that unnecessary
+    retrieval can introduce noise and impede the original generation process. We found triggering
+    retrieval for 40%-80% of sentences usually leads to a good performance across tasks/datasets.
+    Effectiveness of different query formulation methods We study ...
+[RAG-Survey#16, pp.5-6] Retrieval-Augmented Generation for Large Language Models: A Survey (Gao et al., 2023)
+    it was found that LLMs struggle to learn new factual information through unsupervised
+    finetuning. The choice between RAG and FT depends on the specific needs for data dynamics,
+    customization, and computational capabilities in the application context. RAG and FT are not
+    mutually exclusive and can complement each other, enhancing a model’s capabilities at different
+    levels. In some instances, their combined use may lead to optimal performance. The optimization
+    process involving ...
+[MAIN-RAG#15, p.5] MAIN-RAG: Multi-Agent Filtering Retrieval-Augmented Generation (Chang et al., ACL 2025)
+    Docs.) Frequency -5.0-2.50.0 2.5 5.0 7.510.012.515.0 -10.0 -5.0 0.0 5.0 10.0 15.0 00 25 50 75
+    100 125 150 175 200 20 40 60 80 100 120 Figure 6: Score distribution of related and noisy
+    documents with adaptive judge bar. shown by the green area in Figure 6. Notably, n is the only
+    hyperparameter in MAIN-RAG. 4 Experiments In this section, we conduct experiments to evaluate
+    the performance of MAIN-RAG, ...
+[RAG-Survey#40, p.11] Retrieval-Augmented Generation for Large Language Models: A Survey (Gao et al., 2023)
+    Recursive retrieval involves a structured index to process and retrieve data in a hierarchical
+    manner, which may include summarizing sections of a document or lengthy PDF before performing a
+    retrieval based on this summary. Subsequently, a secondary retrieval within the document refines
+    the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is
+    designed to delve deeper into graph-structured data sources, extracting interconnected
+    information [106]. C. Adaptive ...
+[Self-RAG#35, p.10] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection (Asai et al., ICLR 2024)
+    et al. (2023a). Our framework lets practitioners choose and customize models’ behaviors at test
+    time by adjusting such parameters without requiring additional training. Efficiency and accuracy
+    trade-off. Using our framework, practitioners can adjust how often retrieval occurs using the
+    token probability of reward tokens. We evaluate how this adaptive threshold affects overall
+    accuracy and frequency of retrieval, and we evaluate the performance with varying numbers of
+    threshold δ (larger δ ...
+
+--- Final answer ---
+Adaptive retrieval methods like FLARE refine the RAG framework by enabling language models to
+actively determine the optimal moments and content for retrieval, allowing them to proactively
+decide when to search for necessary information [RAG-Survey#40, p.11].
+
+[latency 1.55s | LLM calls 1 | tokens 2128]
+[per agent] Baseline: 1 call(s)/2128 tok

@@ -31,8 +31,12 @@ python -m pip install -r requirements.txt
 python download_corpus.py            # 14 open-access arXiv papers -> data/pdfs/
 python -m marag.ingest               # clean + chunk -> data/chunks.jsonl (443 chunks)
 python -m marag.retriever            # build embedding index -> data/index.npz
-cp .env.example .env                 # then put your free Groq key in .env (never commit it)
+cp .env.example .env                 # Windows: copy .env.example .env
+                                     # then add a free Gemini key and a free Groq key (never commit .env)
 ```
+
+Requirements: Python 3.10+ (tested on 3.14, Windows 11, CPU only, no GPU needed). The first run downloads the
+`all-MiniLM-L6-v2` embedding model (~90 MB) from Hugging Face.
 
 The LLM is reached through any OpenAI-compatible API. Defaults: generator (all agents + baseline)
 `gemini-3.5-flash-lite` via `GEMINI_API_KEY` (free tier, temperature 0); evaluation grader `qwen/qwen3.8-27b` via
@@ -51,6 +55,21 @@ python -m marag.evaluate --set data/testset.json --out results
 python -m marag.summarize
 python figures/make_charts.py
 ```
+
+## Sample inputs and outputs
+
+`samples/` contains complete demo runs (agent messages, evidence passages, cited answers, cost) for three test questions,
+each followed by the single-agent baseline on the same question:
+
+| File | Input question | What it shows |
+|------|----------------|---------------|
+| `samples/T30_success_feedback_loop.txt` | How does FLARE differ from the original RAG model in when retrieval happens? | Verifier finds missing evidence → Planner re-queries → correct, cited answer (baseline vague) |
+| `samples/T32_failure_over_filtering.txt` | How do REALM and RAG differ in handling the document encoder and index during training? | Failure case: Judge under-scores a key passage, system abstains while the baseline answers |
+| `samples/T37_unanswerable_abstention.txt` | Which vector database does the RAGAs paper recommend for production deployments? | Unanswerable question → `INSUFFICIENT_EVIDENCE` |
+
+Example of an answer format: *"While original retrieve-and-generate setups only retrieve information once based on the
+input, FLARE is an active retrieval method ... [FLARE#0, p.1, RAG-Survey#40, p.11]"*. Every per-question input and
+output of all four systems (answer, passages used, agent trace, metrics) is in `results/*.jsonl`.
 
 ## Evaluation
 
@@ -81,7 +100,8 @@ An abandoned partial run on Groq gpt-oss-20b (daily token quota) is kept in `arc
 marag/            ingest.py  retriever.py  llm.py  agents.py  evaluate.py  demo.py  labels.py  config.py
 data/             testset.json  devset.json  chunks.jsonl (generated)
 figures/          architecture + result charts (scripts included)
-results/          measured outputs
+results/          measured outputs (summary.json + per-question records)
+samples/          readable demo runs (inputs/outputs)
 report/           IEEE conference report (PDF)
 slides/           presentation (PPTX)
 ```
