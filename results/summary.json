@@ -1,0 +1,100 @@
+{
+  "multiagent": {
+    "n": 40,
+    "accuracy_all": 0.8375,
+    "accuracy_answerable": 0.8142857142857143,
+    "accuracy_factual": 0.9230769230769231,
+    "accuracy_comparison": 0.5,
+    "abstain_unanswerable": 1.0,
+    "false_abstain_rate": 0.11428571428571428,
+    "token_f1": 0.36482122959969526,
+    "faithfulness": 1.0,
+    "faithfulness_n": 31,
+    "ctx_precision": 0.5461904761904762,
+    "ctx_recall": 0.5837035420228698,
+    "cite_precision": 0.7395833333333334,
+    "cites_in_context": 1.0,
+    "latency_s": 10.201157535002174,
+    "llm_calls": 5.625,
+    "tokens": 10899.05
+  },
+  "ma_no_verifier": {
+    "n": 40,
+    "accuracy_all": 0.8,
+    "accuracy_answerable": 0.7714285714285715,
+    "accuracy_factual": 0.9230769230769231,
+    "accuracy_comparison": 0.3333333333333333,
+    "abstain_unanswerable": 1.0,
+    "false_abstain_rate": 0.17142857142857143,
+    "token_f1": 0.3506832985652126,
+    "faithfulness": 1.0,
+    "faithfulness_n": 29,
+    "ctx_precision": 0.52,
+    "ctx_recall": 0.5782600312852413,
+    "cite_precision": 0.71875,
+    "cites_in_context": 1.0,
+    "latency_s": 6.1865589264546905,
+    "llm_calls": 3.875,
+    "tokens": 7725.825
+  },
+  "baseline": {
+    "n": 40,
+    "accuracy_all": 0.7625,
+    "accuracy_answerable": 0.7285714285714285,
+    "accuracy_factual": 0.8461538461538461,
+    "accuracy_comparison": 0.3888888888888889,
+    "abstain_unanswerable": 1.0,
+    "false_abstain_rate": 0.2,
+    "token_f1": 0.2895959510832141,
+    "faithfulness": 1.0,
+    "faithfulness_n": 28,
+    "ctx_precision": 0.22285714285714286,
+    "ctx_recall": 0.39772745461821096,
+    "cite_precision": 0.6130952380952381,
+    "cites_in_context": 1.0,
+    "latency_s": 3.211461590001272,
+    "llm_calls": 1.0,
+    "tokens": 2023.35
+  },
+  "_config": {
+    "generator": "gemini-3.5-flash-lite",
+    "judge": "qwen/qwen3.8-27b",
+    "provider": "gemini",
+    "judge_provider": "groq",
+    "retrieval": {
+      "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "top_k": 8,
+      "hybrid_alpha": 0.4
+    },
+    "agents": {
+      "judge_bar_n": 0.0,
+      "max_kept": 5,
+      "max_feedback_rounds": 1
+    },
+    "chunking": {
+      "size_words": 220,
+      "overlap_words": 40
+    },
+    "test_set": "data/testset.json",
+    "n_questions": 40
+  },
+  "ma_no_judge": {
+    "n": 40,
+    "accuracy_all": 0.7625,
+    "accuracy_answerable": 0.7285714285714285,
+    "accuracy_factual": 0.8269230769230769,
+    "accuracy_comparison": 0.4444444444444444,
+    "abstain_unanswerable": 1.0,
+    "false_abstain_rate": 0.22857142857142856,
+    "token_f1": 0.30514430950547505,
+    "faithfulness": 0.9876543209876544,
+    "faithfulness_n": 27,
+    "ctx_precision": 0.25142857142857145,
+    "ctx_recall": 0.4428131252501,
+    "cite_precision": 0.5833333333333334,
+    "cites_in_context": 1.0,
+    "latency_s": 6.74233117000127,
+    "llm_calls": 3.375,
+    "tokens": 4453.675
+  }
+}

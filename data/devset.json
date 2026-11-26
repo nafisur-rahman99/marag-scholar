@@ -1,0 +1,17 @@
+{
+  "_doc": "Development questions used ONLY for prompt / retrieval tuning and debugging. Disjoint from testset.json.",
+  "questions": [
+    {"id": "D01", "type": "factual", "question": "What is the null document in REALM used for?",
+     "answer": "An empty document added to the top-k retrieved set as a sink when no retrieval is needed.", "evidence": {"REALM": ["null document"]}},
+    {"id": "D02", "type": "factual", "question": "How many passages per question can DPR's reader process, and how fast is DPR retrieval?",
+     "answer": "Up to 100 passages per question; with FAISS DPR processes about 995 questions per second.", "evidence": {"DPR": ["995.0 questions per second", "100 passages"]}},
+    {"id": "D03", "type": "factual", "question": "What is the decompose-then-recompose algorithm in CRAG?",
+     "answer": "It splits retrieved documents into knowledge strips, filters irrelevant strips and recomposes the relevant ones.", "evidence": {"CRAG": ["decompose-then-recompose", "knowledge strips"]}},
+    {"id": "D04", "type": "comparison", "question": "Which papers in the corpus use gpt-3.5-turbo in their experiments?",
+     "answer": "FLARE (question generation) and Lost in the Middle (evaluated model), among others.", "evidence": {"FLARE": ["gpt-3.5-turbo"], "LostMiddle": ["gpt-3.5-turbo"]}},
+    {"id": "D05", "type": "factual", "question": "What does the MAIN-RAG Predictor agent produce?",
+     "answer": "An answer for the query from each retrieved document, forming Doc-Q-A triplets for the Judge.", "evidence": {"MAIN-RAG": ["Doc-Q-A"]}},
+    {"id": "D06", "type": "unanswerable", "question": "Which programming language was used to implement FLARE?",
+     "answer": "Not stated in the corpus.", "evidence": {}}
+  ]
+}
